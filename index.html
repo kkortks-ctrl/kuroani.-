@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07090f">
+  <meta name="description" content="KuroAni — عالم الأنمي السينمائي. اكتشف الأنميات، تابع الحلقات، ونظّم مكتبتك الشخصية.">
+  <title>KuroAni — عالم الأنمي</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Tajawal & Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07090f',
+            surface: '#0f131f',
+            surface2: '#161c2e',
+            violetx: '#7c5cff',
+            cyanx: '#22d3ee',
+            rosex: '#fb7185',
+            goldx: '#fbbf24'
+          },
+          fontFamily: {
+            sans: ['Tajawal', 'Cairo', 'system-ui', 'sans-serif'],
+            display: ['Cairo', 'Tajawal', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      background-color: #07090f;
+      color: #f4f7ff;
+      font-family: 'Tajawal', 'Cairo', system-ui, sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    body {
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(124, 92, 255, 0.24), transparent 65%),
+        radial-gradient(ellipse 50% 35% at 92% 18%, rgba(34, 211, 238, 0.14), transparent 60%),
+        radial-gradient(ellipse 40% 30% at 8% 72%, rgba(251, 113, 133, 0.10), transparent 60%);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07090f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(124, 92, 255, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(34, 211, 238, 0.6);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .glass {
+      background: rgba(15, 19, 31, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-strong {
+      background: rgba(12, 16, 28, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .poster-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+    .poster-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.75), 0 0 24px rgba(124, 92, 255, 0.18);
+    }
+    .grad-btn {
+      background: linear-gradient(135deg, #7c5cff 0%, #22d3ee 100%);
+      color: #05070e;
+      box-shadow: 0 8px 28px rgba(124, 92, 255, 0.38);
+    }
+    .grad-btn:hover {
+      filter: brightness(1.08);
+    }
+    .modal-enter {
+      animation: modalFadeIn 0.22s ease-out forwards;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-enter {
+      animation: toastIn 0.25s ease-out forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+
+<style id="kuroani-evolution">
+:root{--ka-violet:#8b6cff;--ka-cyan:#39d9f2}
+body{background-attachment:fixed}
+header>div{box-shadow:0 18px 60px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.06)!important}
+.poster-card{isolation:isolate}
+.poster-card img{transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .35s ease}
+.poster-card:hover img{transform:scale(1.045);filter:saturate(1.12)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #39d9f2;outline-offset:3px}
+#heroSection{box-shadow:0 28px 80px rgba(0,0,0,.42)}
+#heroSection:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid rgba(255,255,255,.12);border-radius:inherit}
+.grad-btn{background:linear-gradient(115deg,#9875ff 0%,#4c9cff 48%,#39d9f2 100%);color:#080b14}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.ka-tool-btn{border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.055);border-radius:12px;padding:8px 12px;color:#dbeafe;font-size:12px;font-weight:800;transition:.2s}
+.ka-tool-btn:hover{border-color:rgba(57,217,242,.45);background:rgba(57,217,242,.08)}
+.ka-section-kicker{color:#91a4c5;font-size:11px;font-weight:800;letter-spacing:.12em}
+</style>
+
+</head>
+<body class="min-h-screen pb-24 md:pb-12">
+
+  <!-- Desktop / Top Navigation Bar -->
+  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
+    <div class="max-w-7xl mx-auto glass-strong rounded-2xl px-4 py-3 flex items-center justify-between gap-4 shadow-2xl">
+      <!-- Brand -->
+      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-right shrink-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center font-display font-black text-obsidian text-base shadow-lg"
+             style="background: linear-gradient(135deg, #7c5cff, #22d3ee);">
+          KA
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-black text-lg tracking-tight text-white">KuroAni</div>
+          <div class="text-[11px] text-slate-400">عالم الأنمي السينمائي</div>
+        </div>
+      </button>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/5">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-pill px-4 py-2 rounded-lg text-sm font-bold transition">الرئيسية</button>
+        <button data-nav="schedule" onclick="navigateTo('schedule')" class="nav-pill px-4 py-2 rounded-lg text-sm font-bold transition">جدول العرض</button>
+        <button data-nav="catalog" onclick="navigateTo('catalog')" class="nav-pill px-4 py-2 rounded-lg text-sm font-bold transition">الكتالوج</button>
+        <button data-nav="library" onclick="navigateTo('library')" class="nav-pill px-4 py-2 rounded-lg text-sm font-bold transition">مكتبتي</button>
+      </nav>
+
+      <!-- Top Actions -->
+      <div class="flex items-center gap-2 flex-1 md:flex-initial justify-end">
+        <div class="relative hidden sm:block w-full max-w-[230px]">
+          <input id="topSearch" type="search" placeholder="ابحث عن أنمي..."
+                 class="w-full rounded-xl bg-white/5 border border-white/10 pr-9 pl-3 py-2 text-sm text-white placeholder-slate-400 outline-none focus:border-cyanx transition">
+          <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/>
+          </svg>
+        </div>
+        <button type="button" onclick="openAddModal()" class="grad-btn rounded-xl px-4 py-2 text-sm font-extrabold flex items-center gap-1.5 shrink-0 transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+          </svg>
+          <span class="hidden sm:inline">إضافة أنمي</span>
+          <span class="sm:hidden">إضافة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 space-y-10">
+    <div class="flex items-center justify-between gap-3 px-1">
+      <div><div class="ka-section-kicker">YOUR ANIME UNIVERSE</div>
+      <p class="text-xs sm:text-sm text-slate-400 mt-1">اكتشف عالماً جديداً، وتابع رحلتك حلقةً بعد حلقة.</p></div>
+      <span class="hidden sm:inline-flex items-center gap-2 rounded-full border border-cyanx/20 bg-cyanx/5 px-3 py-1.5 text-[11px] font-bold text-cyanx"><span class="w-1.5 h-1.5 rounded-full bg-cyanx animate-pulse"></span> KUROANI EXPERIENCE</span>
+    </div>
+
+    <!-- 1. Hero Spotlight Banner -->
+    <section id="heroSection" class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl min-h-[380px] sm:min-h-[430px] flex items-end"></section>
+
+    <!-- 2. Trending Now Horizontal Rail -->
+    <section id="trendingSection" class="space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-1.5 h-6 rounded-full bg-gradient-to-b from-violetx to-cyanx"></span>
+          <h2 class="font-display font-extrabold text-xl sm:text-2xl">الأكثر رواجاً الآن</h2>
+        </div>
+        <button type="button" onclick="navigateTo('catalog')" class="text-xs sm:text-sm font-bold text-cyanx hover:underline">عرض الكل ←</button>
+      </div>
+      <div id="trendingRail" class="flex gap-3.5 sm:gap-4 overflow-x-auto no-scrollbar pb-2"></div>
+    </section>
+
+    <!-- 3. Latest Added Episodes Horizontal Rail -->
+    <section id="latestSection" class="space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-1.5 h-6 rounded-full bg-gradient-to-b from-rosex to-violetx"></span>
+          <h2 class="font-display font-extrabold text-xl sm:text-2xl">أحدث الحلقات المضافة</h2>
+        </div>
+        <span class="text-xs text-slate-400">محدّث تلقائياً</span>
+      </div>
+      <div id="latestRail" class="flex gap-3.5 sm:gap-4 overflow-x-auto no-scrollbar pb-2"></div>
+    </section>
+
+    <!-- 4. Weekly Airing Schedule -->
+    <section id="scheduleSection" class="space-y-4 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-1.5 h-6 rounded-full bg-gradient-to-b from-cyanx to-emerald-400"></span>
+          <h2 class="font-display font-extrabold text-xl sm:text-2xl">مواعيد العرض الأسبوعية</h2>
+        </div>
+        <div id="dayTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+      <div id="scheduleGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+
+    <!-- 5. Main Interactive Catalog -->
+    <section id="catalogSection" class="space-y-4 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-1.5 h-6 rounded-full bg-gradient-to-b from-violetx to-rosex"></span>
+          <h2 class="font-display font-extrabold text-xl sm:text-2xl">استكشف الكتالوج</h2>
+          <span id="catalogCount" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300"></span>
+        </div>
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+          <div class="relative flex-1 sm:w-60">
+            <input id="catalogSearch" type="search" placeholder="ابحث بالاسم أو القصة..."
+                   class="w-full rounded-xl bg-surface border border-white/10 pr-9 pl-3 py-2.5 text-sm text-white placeholder-slate-400 outline-none focus:border-cyanx transition">
+            <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/>
+            </svg>
+          </div>
+          <select id="sortSelect" class="rounded-xl bg-surface border border-white/10 px-3 py-2.5 text-sm text-white outline-none focus:border-cyanx">
+            <option value="rating">الأعلى تقييماً</option>
+            <option value="newest">الأحدث</option>
+            <option value="progress">الأكثر تقدماً</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Status & Genre Filters -->
+      <div class="flex flex-col gap-2.5">
+        <div id="statusFilters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="genreFilters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Poster Grid (2:3) -->
+      <div id="catalogGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4"></div>
+    </section>
+
+    <!-- 6. Personal Library & Stats -->
+    <section id="librarySection" class="space-y-4 scroll-mt-24">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-1.5 h-6 rounded-full bg-gradient-to-b from-goldx to-rosex"></span>
+          <h2 class="font-display font-extrabold text-xl sm:text-2xl">مكتبتي وإحصائياتي</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="exportKuroAni()" class="ka-tool-btn">↓ تصدير مكتبتي</button>
+          <button type="button" onclick="document.getElementById('kaImportFile').click()" class="ka-tool-btn">↑ استيراد نسخة</button>
+          <input id="kaImportFile" type="file" accept="application/json,.json" class="hidden" aria-label="استيراد نسخة احتياطية">
+          <button type="button" onclick="resetDemoData()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-rosex/50 transition">إعادة ضبط البيانات</button>
+        </div>
+      </div>
+
+      <!-- Stats KPI Cards -->
+      <div id="statsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+      <!-- Library Progress List -->
+      <div class="glass rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-base">تقدم المشاهدة</h3>
+          <span class="text-xs text-slate-400">اضغط على أي عمل لفتح الحلقات</span>
+        </div>
+        <div id="libraryList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Persistent Floating Bottom Navigation Bar (Mobile) -->
+  <nav class="md:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-md glass-strong rounded-2xl px-2 py-2 flex items-center justify-around shadow-2xl border border-white/10">
+    <button data-mnav="home" onclick="navigateTo('home')" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-bold transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955a1.126 1.126 0 0 1 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button data-mnav="schedule" onclick="navigateTo('schedule')" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-bold transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
+      <span>الجدول</span>
+    </button>
+    <button data-mnav="library" onclick="navigateTo('library')" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-bold transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z"/></svg>
+      <span>مكتبتي</span>
+    </button>
+    <button data-mnav="catalog" onclick="focusSearch()" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-bold transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/></svg>
+      <span>بحث</span>
+    </button>
+    <button type="button" onclick="openAddModal()" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-extrabold text-cyanx transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+      <span>إضافة</span>
+    </button>
+  </nav>
+
+  <!-- Anime Detail & Episodes Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md">
+    <div id="detailContent" class="modal-enter glass-strong rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl border border-white/15"></div>
+  </div>
+
+  <!-- Add Custom Anime Modal -->
+  <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md">
+    <div class="modal-enter glass-strong rounded-3xl w-full max-w-lg p-5 sm:p-6 shadow-2xl border border-white/15">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="font-display font-black text-xl">إضافة أنمي جديد</h3>
+          <p class="text-xs text-slate-400">يُحفظ تلقائياً في متصفحك (localStorage)</p>
+        </div>
+        <button type="button" onclick="closeAddModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-300">✕</button>
+      </div>
+      <form id="addForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">اسم الأنمي *</label>
+          <input id="fTitle" type="text" required placeholder="مثال: Solo Leveling"
+                 class="w-full rounded-xl bg-surface border border-white/10 px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyanx">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">التصنيف</label>
+            <select id="fGenre" class="w-full rounded-xl bg-surface border border-white/10 px-3 py-2.5 text-sm text-white outline-none focus:border-cyanx">
+              <option value="أكشن">أكشن</option>
+              <option value="خيال">خيال</option>
+              <option value="غموض">غموض</option>
+              <option value="دراما">دراما</option>
+              <option value="مغامرة">مغامرة</option>
+              <option value="شونين">شونين</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">يوم العرض</label>
+            <select id="fDay" class="w-full rounded-xl bg-surface border border-white/10 px-3 py-2.5 text-sm text-white outline-none focus:border-cyanx">
+              <option value="السبت">السبت</option>
+              <option value="الأحد">الأحد</option>
+              <option value="الإثنين">الإثنين</option>
+              <option value="الثلاثاء">الثلاثاء</option>
+              <option value="الأربعاء">الأربعاء</option>
+              <option value="الخميس">الخميس</option>
+              <option value="الجمعة">الجمعة</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">عدد الحلقات</label>
+            <input id="fEpisodes" type="number" min="1" max="500" value="12"
+                   class="w-full rounded-xl bg-surface border border-white/10 px-3 py-2.5 text-sm text-white outline-none focus:border-cyanx">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">التقييم (1-10)</label>
+            <input id="fRating" type="number" min="1" max="10" step="0.1" value="8.8"
+                   class="w-full rounded-xl bg-surface border border-white/10 px-3 py-2.5 text-sm text-white outline-none focus:border-cyanx">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">السنة</label>
+            <input id="fYear" type="number" min="1990" max="2030" value="2026"
+                   class="w-full rounded-xl bg-surface border border-white/10 px-3 py-2.5 text-sm text-white outline-none focus:border-cyanx">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">رابط صورة الغلاف (اختياري)</label>
+          <input id="fImage" type="url" placeholder="https://..."
+                 class="w-full rounded-xl bg-surface border border-white/10 px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyanx">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">نبذة مختصرة</label>
+          <textarea id="fSynopsis" rows="2" placeholder="اكتب قصة الأنمي باختصار..."
+                    class="w-full rounded-xl bg-surface border border-white/10 px-3.5 py-2 text-sm text-white outline-none focus:border-cyanx resize-none"></textarea>
+        </div>
+        <div class="flex gap-2.5 pt-2">
+          <button type="submit" class="grad-btn flex-1 rounded-xl py-2.5 text-sm font-extrabold">حفظ وإضافة للكتالوج</button>
+          <button type="button" onclick="closeAddModal()" class="px-5 rounded-xl bg-white/5 border border-white/10 text-sm font-bold text-slate-300">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Toast Notification -->
+  <div id="toast" class="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden toast-enter px-4 py-2.5 rounded-xl glass-strong border border-cyanx/40 text-sm font-bold text-white shadow-2xl"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'kuroani_state_v1';
+
+      const DAYS = ['الكل', 'السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+      const GENRES = ['الكل', 'أكشن', 'خيال', 'غموض', 'دراما', 'مغامرة', 'شونين'];
+      const STATUSES = [
+        { id: 'all', label: 'الكل' },
+        { id: 'ongoing', label: 'مستمر' },
+        { id: 'completed', label: 'مكتمل' },
+        { id: 'fav', label: 'المفضلة' }
+      ];
+
+      // Rich cyber-editorial SVG poster generator (zero broken images)
+      function makePosterSVG(title, sub, c1, c2, badgeText) {
+        const safeTitle = String(title).replace(/[<>&]/g, '').slice(0, 18);
+        const safeSub = String(sub).replace(/[<>&]/g, '').slice(0, 22);
+        const gid = 'g_' + Math.abs(safeTitle.split('').reduce((a, b) => a + b.charCodeAt(0) * 31, 0));
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+            <defs>
+              <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="${c1}"/>
+                <stop offset="100%" stop-color="${c2}"/>
+              </linearGradient>
+              <radialGradient id="${gid}_r" cx="75%" cy="22%" r="65%">
+                <stop offset="0%" stop-color="${c2}" stop-opacity="0.75"/>
+                <stop offset="100%" stop-color="#07090f" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="600" fill="#090c16"/>
+            <rect width="400" height="600" fill="url(#${gid}_r)"/>
+            <circle cx="290" cy="145" r="150" fill="url(#${gid})" opacity="0.45"/>
+            <polygon points="0,390 400,260 400,600 0,600" fill="#07090f" opacity="0.78"/>
+            <line x1="28" y1="78" x2="120" y2="78" stroke="${c2}" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+            <circle cx="85" cy="435" r="120" fill="${c1}" opacity="0.22"/>
+            <rect x="20" y="20" width="360" height="560" rx="22" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+            <text x="200" y="285" text-anchor="middle" fill="rgba(255,255,255,0.10)" font-size="130" font-weight="900" font-family="sans-serif">${safeTitle.slice(0, 2).toUpperCase()}</text>
+            <text x="200" y="48" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="15" font-weight="700" font-family="sans-serif" letter-spacing="2">${badgeText || 'KUROANI'}</text>
+            <text x="200" y="340" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="900" font-family="sans-serif">${safeTitle}</text>
+            <text x="200" y="376" text-anchor="middle" fill="rgba(226,232,240,0.8)" font-size="16" font-weight="600" font-family="sans-serif">${safeSub}</text>
+          </svg>
+        `;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      const SEED = [
+        {
+          id: 1,
+          title: 'Bleach: TYBW',
+          alt: 'حرب الألف عام الدموية',
+          genre: 'أكشن',
+          tags: ['أكشن', 'شونين', 'خارق للطبيعة'],
+          rating: 9.3,
+          year: 2024,
+          totalEpisodes: 26,
+          status: 'مكتمل',
+          day: 'السبت',
+          trending: true,
+          latestEp: 26,
+          c1: '#7c5cff',
+          c2: '#22d3ee',
+          image: '',
+          synopsis: 'بعد آلاف السنين من الهدوء، يعود إمبراطور الكوينسي ليشن حرباً شاملة على مجتمع الأرواح. يضطر إيتشيغو كوروساكي لخوض أخطر معاركه لاكتشاف حقيقة قوته.'
+        },
+        {
+          id: 2,
+          title: 'Solo Leveling',
+          alt: 'الارتقاء المنفرد',
+          genre: 'خيال',
+          tags: ['خيال', 'أكشن', 'مغامرة'],
+          rating: 9.0,
+          year: 2025,
+          totalEpisodes: 25,
+          status: 'مستمر',
+          day: 'السبت',
+          trending: true,
+          latestEp: 18,
+          c1: '#4f46e5',
+          c2: '#06b6d4',
+          image: '',
+          synopsis: 'في عالم ظهرت فيه بوابات تربط الأرض بعوالم الوحوش، يحصل أضعف صياد على نظام سري يمنحه قدرة فريدة على التطور بلا حدود.'
+        },
+        {
+          id: 3,
+          title: 'Jujutsu Kaisen',
+          alt: 'جوجوتسو كايسن',
+          genre: 'شونين',
+          tags: ['شونين', 'أكشن', 'خيال'],
+          rating: 8.9,
+          year: 2025,
+          totalEpisodes: 24,
+          status: 'مستمر',
+          day: 'الخميس',
+          trending: true,
+          latestEp: 14,
+          c1: '#e11d48',
+          c2: '#7c5cff',
+          image: '',
+          synopsis: 'يبتلع يوجي إيتادوري لعنة أسطورية لحماية أصدقائه، ليدخل عالماً خطيراً من السحرة واللعنات التي تهدد البشرية.'
+        },
+        {
+          id: 4,
+          title: 'Frieren',
+          alt: 'فريرين: ما بعد نهاية الرحلة',
+          genre: 'مغامرة',
+          tags: ['مغامرة', 'خيال', 'دراما'],
+          rating: 9.4,
+          year: 2024,
+          totalEpisodes: 28,
+          status: 'مكتمل',
+          day: 'الجمعة',
+          trending: true,
+          latestEp: 28,
+          c1: '#0ea5e9',
+          c2: '#34d399',
+          image: '',
+          synopsis: 'بعد انتهاء رحلة هزيمة ملك الشياطين، تنطلق الساحرة الخالدة فريرين في رحلة هادئة لفهم قيمة الوقت والذكريات مع البشر.'
+        },
+        {
+          id: 5,
+          title: 'Attack on Titan',
+          alt: 'هجوم العمالقة',
+          genre: 'دراما',
+          tags: ['دراما', 'أكشن', 'غموض'],
+          rating: 9.5,
+          year: 2023,
+          totalEpisodes: 28,
+          status: 'مكتمل',
+          day: 'الأحد',
+          trending: true,
+          latestEp: 28,
+          c1: '#b91c1c',
+          c2: '#f59e0b',
+          image: '',
+          synopsis: 'داخل أسوار عملاقة تحمي ما تبقى من البشرية، يقود إيرين ورفاقه كفاحاً مريراً لكشف حقيقة العمالقة وأسرار العالم الخارجي.'
+        },
+        {
+          id: 6,
+          title: 'Death Note',
+          alt: 'مذكرة الموت',
+          genre: 'غموض',
+          tags: ['غموض', 'دراما', 'إثارة'],
+          rating: 9.1,
+          year: 2023,
+          totalEpisodes: 37,
+          status: 'مكتمل',
+          day: 'الإثنين',
+          trending: false,
+          latestEp: 37,
+          c1: '#334155',
+          c2: '#fb7185',
+          image: '',
+          synopsis: 'يعثر طالب عبقري على مذكرة غامضة تمنحه القدرة على التحكم بمصير من يكتب اسمه فيها، لتبدأ معركة ذهنية أسطورية مع المحقق إل.'
+        },
+        {
+          id: 7,
+          title: 'Black Clover',
+          alt: 'البرسيم الأسود',
+          genre: 'شونين',
+          tags: ['شونين', 'مغامرة', 'خيال'],
+          rating: 8.7,
+          year: 2025,
+          totalEpisodes: 24,
+          status: 'مستمر',
+          day: 'الثلاثاء',
+          trending: false,
+          latestEp: 19,
+          c1: '#7e22ce',
+          c2: '#ec4899',
+          image: '',
+          synopsis: 'في عالم يعتمد فيه كل شيء على السحر، يسعى أستا الذي وُلد بلا سحر ليصبح إمبراطور السحر بإصراره الاستثنائي.'
+        },
+        {
+          id: 8,
+          title: 'Demon Slayer',
+          alt: 'قاتل الشياطين',
+          genre: 'أكشن',
+          tags: ['أكشن', 'خيال', 'شونين'],
+          rating: 9.0,
+          year: 2025,
+          totalEpisodes: 18,
+          status: 'مستمر',
+          day: 'الأربعاء',
+          trending: true,
+          latestEp: 11,
+          c1: '#0f766e',
+          c2: '#22d3ee',
+          image: '',
+          synopsis: 'ينطلق تانجيرو في رحلة مليئة بالسيوف والتنفس المائي لإيجاد علاج لأخته نيزوكو والانتقام لعائلته من الشياطين.'
+        }
+      ];
+
+      // App state
+      let state = {
+        animes: SEED.map(a => ({ ...a })),
+        watched: {
+          1: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+          2: [1, 2, 3, 4, 5, 6],
+          4: Array.from({ length: 28 }, (_, i) => i + 1)
+        },
+        favorites: [1, 2, 4],
+        userRatings: { 1: 9, 4: 10 },
+        heroId: 1,
+        selectedDay: 'الكل',
+        selectedGenre: 'الكل',
+        selectedStatus: 'all',
+        sortBy: 'rating',
+        searchQuery: '',
+        activeNav: 'home'
+      };
+
+      // Load from localStorage
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && Array.isArray(saved.animes) && saved.animes.length) {
+          state = { ...state, ...saved };
+        }
+      } catch (e) {}
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            animes: state.animes,
+            watched: state.watched,
+            favorites: state.favorites,
+            userRatings: state.userRatings,
+            heroId: state.heroId
+          }));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      function getPoster(a) {
+        if (a.image && a.image.trim().startsWith('http')) return a.image.trim();
+        return makePosterSVG(a.title, a.genre + ' • ' + a.year, a.c1 || '#7c5cff', a.c2 || '#22d3ee', 'KUROANI');
+      }
+
+      function getWatchedList(id) {
+        return Array.isArray(state.watched[id]) ? state.watched[id] : [];
+      }
+
+      function isFav(id) {
+        return state.favorites.includes(id);
+      }
+
+      // Render Hero Spotlight
+      function renderHero() {
+        const hero = state.animes.find(a => a.id === state.heroId) || state.animes[0];
+        if (!hero) return;
+        const w = getWatchedList(hero.id).length;
+        const fav = isFav(hero.id);
+        const pct = Math.min(100, Math.round((w / Math.max(1, hero.totalEpisodes)) * 100));
+
+        document.getElementById('heroSection').innerHTML = `
+          <!-- Layered Cyber-Editorial Art Backdrop -->
+          <div class="absolute inset-0" style="background: linear-gradient(125deg, #0b1022 0%, ${hero.c1 || '#7c5cff'}33 48%, ${hero.c2 || '#22d3ee'}28 100%);"></div>
+          <div class="absolute -left-24 -top-24 w-96 h-96 rounded-full blur-3xl opacity-35" style="background:${hero.c1 || '#7c5cff'};"></div>
+          <div class="absolute -right-16 top-10 w-80 h-80 rounded-full blur-3xl opacity-25" style="background:${hero.c2 || '#22d3ee'};"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-l from-obsidian/95 via-obsidian/55 to-transparent"></div>
+
+          <div class="relative z-10 w-full p-5 sm:p-8 lg:p-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+            <div class="max-w-2xl space-y-3.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-goldx/15 text-goldx border border-goldx/30">★ ${Number(hero.rating).toFixed(1)}</span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white border border-white/10">${hero.year}</span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-cyanx border border-cyanx/30">${hero.totalEpisodes} حلقة</span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold ${hero.status === 'مكتمل' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30' : 'bg-violetx/20 text-violet-200 border-violetx/40'} border">${hero.status}</span>
+              </div>
+
+              <div>
+                <div class="text-xs font-bold text-cyanx tracking-widest uppercase mb-1">عرض مميز • ${hero.alt || hero.genre}</div>
+                <h1 class="font-display font-black text-3xl sm:text-5xl text-white leading-tight drop-shadow-lg">${hero.title}</h1>
+              </div>
+
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed line-clamp-3">${hero.synopsis}</p>
+
+              <div class="flex flex-wrap gap-2">
+                ${(hero.tags || [hero.genre]).map(t => `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 text-slate-200">${t}</span>`).join('')}
+              </div>
+
+              <div class="pt-1 flex flex-wrap items-center gap-3">
+                <button type="button" onclick="openDetail(${hero.id})" class="grad-btn rounded-xl px-6 py-3 text-sm font-extrabold flex items-center gap-2 transition active:scale-95">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                  مشاهدة الآن
+                </button>
+                <button type="button" onclick="toggleFavorite(${hero.id})" class="rounded-xl px-5 py-3 text-sm font-bold border transition active:scale-95 flex items-center gap-2 ${fav ? 'bg-rosex/20 border-rosex/50 text-rosex' : 'bg-white/5 border-white/15 text-white hover:bg-white/10'}">
+                  <span>${fav ? '♥' : '♡'}</span>
+                  <span>${fav ? 'في المفضلة' : 'أضف للمفضلة'}</span>
+                </button>
+                ${w > 0 ? `<span class="text-xs font-bold text-slate-300">تقدمك: ${w}/${hero.totalEpisodes} (${pct}%)</span>` : ''}
+              </div>
+            </div>
+
+            <!-- Floating Hero Poster Preview (Desktop) -->
+            <button type="button" onclick="openDetail(${hero.id})" class="hidden md:block w-44 lg:w-52 aspect-[2/3] rounded-2xl overflow-hidden border border-white/20 shadow-2xl shrink-0 transform rotate-2 hover:rotate-0 transition duration-300">
+              <img src="${getPoster(hero)}" alt="${hero.title}" class="w-full h-full object-cover" onerror="this.src='${makePosterSVG(hero.title, hero.genre, hero.c1, hero.c2, 'KUROANI')}'">
+            </button>
+          </div>
+        `;
+      }
+
+      // Poster Card HTML helper
+      function cardHTML(a, compactRail = false) {
+        const w = getWatchedList(a.id).length;
+        const pct = Math.min(100, Math.round((w / Math.max(1, a.totalEpisodes)) * 100));
+        const fav = isFav(a.id);
+        const widthCls = compactRail ? 'w-[148px] sm:w-[172px] shrink-0' : 'w-full';
+        return `
+          <article onclick="openDetail(${a.id})" class="poster-card cursor-pointer ${widthCls} rounded-2xl overflow-hidden bg-surface border border-white/10 flex flex-col">
+            <div class="relative aspect-[2/3] bg-surface2 overflow-hidden">
+              <img src="${getPoster(a)}" alt="${a.title}" class="w-full h-full object-cover transition duration-500 hover:scale-105"
+                   onerror="this.src='${makePosterSVG(a.title, a.genre, a.c1 || '#7c5cff', a.c2 || '#22d3ee', 'KUROANI')}'">
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-black/70 border border-white/15 text-goldx">★ ${Number(a.rating).toFixed(1)}</span>
+              ${fav ? `<span class="absolute top-2 left-2 w-7 h-7 rounded-lg bg-rosex/85 text-white text-xs flex items-center justify-center shadow">♥</span>` : ''}
+              <div class="absolute bottom-2 inset-x-2">
+                <div class="font-display font-extrabold text-sm text-white leading-snug line-clamp-1">${a.title}</div>
+                <div class="flex items-center justify-between text-[11px] text-slate-300 mt-0.5">
+                  <span>${a.genre}</span>
+                  <span>${w}/${a.totalEpisodes}</span>
+                </div>
+                <div class="h-1 w-full bg-white/15 rounded-full overflow-hidden mt-1.5">
+                  <div class="h-full rounded-full" style="width:${pct}%; background:linear-gradient(90deg,#7c5cff,#22d3ee);"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      // Render Horizontal Rails
+      function renderRails() {
+        const trending = state.animes.filter(a => a.trending).slice(0, 8);
+        document.getElementById('trendingRail').innerHTML = (trending.length ? trending : state.animes).map(a => cardHTML(a, true)).join('');
+
+        const latest = [...state.animes].sort((a, b) => (b.latestEp || b.totalEpisodes) - (a.latestEp || a.totalEpisodes)).slice(0, 8);
+        document.getElementById('latestRail').innerHTML = latest.map(a => `
+          <button type="button" onclick="openDetail(${a.id})" class="poster-card w-[240px] sm:w-[270px] shrink-0 text-right glass rounded-2xl p-3 flex items-center gap-3">
+            <img src="${getPoster(a)}" alt="${a.title}" class="w-14 h-20 rounded-xl object-cover shrink-0 border border-white/10"
+                 onerror="this.src='${makePosterSVG(a.title, a.genre, a.c1, a.c2, 'EP')}'">
+            <div class="min-w-0 flex-1 space-y-1">
+              <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-cyanx/15 text-cyanx border border-cyanx/30">حلقة ${a.latestEp || a.totalEpisodes}</span>
+              <div class="font-display font-bold text-sm text-white truncate">${a.title}</div>
+              <div class="text-xs text-slate-400 truncate">${a.day} • ${a.genre}</div>
+            </div>
+          </button>
+        `).join('');
+      }
+
+      // Render Weekly Airing Schedule
+      function renderSchedule() {
+        document.getElementById('dayTabs').innerHTML = DAYS.map(d => {
+          const active = state.selectedDay === d;
+          return `<button type="button" onclick="setDay('${d}')" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${active ? 'bg-cyanx text-obsidian border-cyanx' : 'bg-white/5 text-slate-300 border-white/10 hover:border-white/25'}">${d}</button>`;
+        }).join('');
+
+        const list = state.selectedDay === 'الكل' ? state.animes : state.animes.filter(a => a.day === state.selectedDay);
+        document.getElementById('scheduleGrid').innerHTML = list.length ? list.map(a => `
+          <div onclick="openDetail(${a.id})" class="poster-card cursor-pointer glass rounded-2xl p-3.5 flex items-center gap-3">
+            <img src="${getPoster(a)}" alt="${a.title}" class="w-14 h-20 rounded-xl object-cover border border-white/10 shrink-0"
+                 onerror="this.src='${makePosterSVG(a.title, a.genre, a.c1, a.c2, 'KA')}'">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-cyanx">${a.day}</span>
+                <span class="text-[11px] font-bold text-goldx">★ ${Number(a.rating).toFixed(1)}</span>
+              </div>
+              <div class="font-display font-bold text-sm text-white truncate mt-0.5">${a.title}</div>
+              <div class="text-xs text-slate-400 mt-0.5">${a.genre} • ${a.status}</div>
+            </div>
+          </div>
+        `).join('') : `<div class="col-span-full glass rounded-2xl p-6 text-center text-sm text-slate-400">لا توجد أعمال مجدولة ليوم ${state.selectedDay}.</div>`;
+      }
+
+      // Render Catalog & Filters
+      function renderCatalog() {
+        document.getElementById('statusFilters').innerHTML = STATUSES.map(s => {
+          const active = state.selectedStatus === s.id;
+          return `<button type="button" onclick="setStatus('${s.id}')" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${active ? 'bg-violetx text-white border-violetx' : 'bg-white/5 text-slate-300 border-white/10 hover:border-white/25'}">${s.label}</button>`;
+        }).join('');
+
+        document.getElementById('genreFilters').innerHTML = GENRES.map(g => {
+          const active = state.selectedGenre === g;
+          return `<button type="button" onclick="setGenre('${g}')" class="shrink-0 px-3 py-1 rounded-lg text-xs font-semibold border transition ${active ? 'bg-white text-obsidian border-white' : 'bg-surface text-slate-400 border-white/10 hover:text-white'}">${g}</button>`;
+        }).join('');
+
+        const q = state.searchQuery.trim().toLowerCase();
+        let list = state.animes.filter(a => {
+          if (state.selectedStatus === 'ongoing' && a.status !== 'مستمر') return false;
+          if (state.selectedStatus === 'completed' && a.status !== 'مكتمل') return false;
+          if (state.selectedStatus === 'fav' && !isFav(a.id)) return false;
+          if (state.selectedGenre !== 'الكل' && a.genre !== state.selectedGenre && !(a.tags || []).includes(state.selectedGenre)) return false;
+          if (q && !(`${a.title} ${a.alt || ''} ${a.genre} ${a.synopsis || ''}`.toLowerCase().includes(q))) return false;
+          return true;
+        });
+
+        if (state.sortBy === 'rating') list.sort((a, b) => Number(b.rating) - Number(a.rating));
+        if (state.sortBy === 'newest') list.sort((a, b) => (Number(b.year) - Number(a.year)) || (b.id - a.id));
+        if (state.sortBy === 'progress') {
+          list.sort((a, b) => (getWatchedList(b.id).length / Math.max(1, b.totalEpisodes)) - (getWatchedList(a.id).length / Math.max(1, a.totalEpisodes)));
+        }
+
+        document.getElementById('catalogCount').textContent = `${list.length} عمل`;
+        document.getElementById('catalogGrid').innerHTML = list.length ? list.map(a => cardHTML(a, false)).join('') :
+          `<div class="col-span-full glass rounded-2xl p-10 text-center space-y-2">
+            <div class="text-lg font-display font-bold text-white">لم يتم العثور على نتائج</div>
+            <p class="text-sm text-slate-400">جرّب تغيير كلمة البحث أو إعادة ضبط الفلاتر.</p>
+          </div>`;
+      }
+
+      // Render Personal Library & Stats
+      function renderLibrary() {
+        const totalWatched = Object.values(state.watched).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+        const totalFavs = state.favorites.length;
+        const completedCount = state.animes.filter(a => getWatchedList(a.id).length >= a.totalEpisodes).length;
+        const avgRating = (state.animes.reduce((s, a) => s + Number(a.rating || 0), 0) / Math.max(1, state.animes.length)).toFixed(1);
+
+        const kpis = [
+          { label: 'الحلقات المشاهدة', value: totalWatched, accent: 'text-cyanx', bar: 'from-cyanx to-violetx' },
+          { label: 'المفضلة', value: totalFavs, accent: 'text-rosex', bar: 'from-rosex to-orange-400' },
+          { label: 'أعمال مكتملة', value: completedCount, accent: 'text-emerald-300', bar: 'from-emerald-400 to-cyanx' },
+          { label: 'متوسط التقييم', value: avgRating, accent: 'text-goldx', bar: 'from-goldx to-rosex' }
+        ];
+
+        document.getElementById('statsGrid').innerHTML = kpis.map(k => `
+          <div class="glass rounded-2xl p-4 space-y-2">
+            <div class="text-xs font-bold text-slate-400">${k.label}</div>
+            <div class="font-display font-black text-3xl ${k.accent}">${k.value}</div>
+            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full w-3/4 rounded-full bg-gradient-to-l ${k.bar}"></div>
+            </div>
+          </div>
+        `).join('');
+
+        const activeList = state.animes.filter(a => getWatchedList(a.id).length > 0 || isFav(a.id));
+        const showList = activeList.length ? activeList : state.animes.slice(0, 4);
+
+        document.getElementById('libraryList').innerHTML = showList.map(a => {
+          const w = getWatchedList(a.id).length;
+          const pct = Math.min(100, Math.round((w / Math.max(1, a.totalEpisodes)) * 100));
+          return `
+            <button type="button" onclick="openDetail(${a.id})" class="text-right bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl p-3 flex items-center gap-3 transition">
+              <img src="${getPoster(a)}" alt="${a.title}" class="w-12 h-16 rounded-lg object-cover shrink-0 border border-white/10"
+                   onerror="this.src='${makePosterSVG(a.title, a.genre, a.c1, a.c2, 'KA')}'">
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display font-bold text-sm text-white truncate">${a.title}</span>
+                  <span class="text-xs font-extrabold text-cyanx">${pct}%</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full rounded-full" style="width:${pct}%; background:linear-gradient(90deg,#7c5cff,#22d3ee);"></div>
+                </div>
+                <div class="text-[11px] text-slate-400 flex justify-between">
+                  <span>${w} من ${a.totalEpisodes} حلقة</span>
+                  <span>${isFav(a.id) ? '♥ في المفضلة' : a.genre}</span>
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function updateNavHighlight() {
+        document.querySelectorAll('.nav-pill').forEach(btn => {
+          const on = btn.dataset.nav === state.activeNav;
+          btn.className = 'nav-pill px-4 py-2 rounded-lg text-sm font-bold transition ' + (on ? 'bg-violetx text-white shadow' : 'text-slate-300 hover:text-white');
+        });
+        document.querySelectorAll('.mnav-btn').forEach(btn => {
+          const on = btn.dataset.mnav === state.activeNav;
+          btn.classList.toggle('text-cyanx', on);
+          btn.classList.toggle('bg-white/10', on);
+          btn.classList.toggle('text-slate-400', !on);
+        });
+      }
+
+      function renderAll() {
+        renderHero();
+        renderRails();
+        renderSchedule();
+        renderCatalog();
+        renderLibrary();
+        updateNavHighlight();
+      }
+
+      // Global handlers
+      window.navigateTo = function (section) {
+        state.activeNav = section;
+        updateNavHighlight();
+        if (section === 'home') return window.scrollTo({ top: 0, behavior: 'smooth' });
+        const map = { schedule: 'scheduleSection', catalog: 'catalogSection', library: 'librarySection' };
+        const el = document.getElementById(map[section]);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      window.focusSearch = function () {
+        state.activeNav = 'catalog';
+        updateNavHighlight();
+        const el = document.getElementById('catalogSection');
+        el.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('catalogSearch').focus(), 400);
+      };
+
+      window.setDay = function (day) {
+        state.selectedDay = day;
+        renderSchedule();
+      };
+
+      window.setGenre = function (genre) {
+        state.selectedGenre = genre;
+        renderCatalog();
+      };
+
+      window.setStatus = function (status) {
+        state.selectedStatus = status;
+        renderCatalog();
+      };
+
+      window.toggleFavorite = function (id, reOpenDetail = false) {
+        if (isFav(id)) {
+          state.favorites = state.favorites.filter(x => x !== id);
+          showToast('تمت الإزالة من المفضلة');
+        } else {
+          state.favorites.push(id);
+          showToast('تمت الإضافة إلى المفضلة ♥');
+        }
+        persist();
+        renderAll();
+        if (reOpenDetail) openDetail(id);
+      };
+
+      window.toggleEpisode = function (animeId, ep) {
+        const list = getWatchedList(animeId).slice();
+        const idx = list.indexOf(ep);
+        if (idx >= 0) list.splice(idx, 1);
+        else list.push(ep);
+        state.watched[animeId] = list.sort((a, b) => a - b);
+        persist();
+        renderAll();
+        openDetail(animeId);
+      };
